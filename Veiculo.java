@@ -16,6 +16,46 @@ Veiculo(String marca,String modelo, int ano, String cor,double preco,int velocid
     this.velocidade = velocidade;
     this.ligado = false;
 }
+public int getAno() {
+    return ano;
+}
+public String getCor() {
+    return cor;
+}
+public String getMarca() {
+    return marca;
+}
+public String getModelo() {
+    return modelo;
+}
+public double getPreco() {
+    return preco;
+}
+public int getVelocidade() {
+    return velocidade;
+}
+
+public void setAno(int ano) {
+    this.ano = ano;
+}
+public void setCor(String cor) {
+    this.cor = cor;
+}
+public void setLigado(boolean ligado) {
+    this.ligado = ligado;
+}
+public void setMarca(String marca) {
+    this.marca = marca;
+}
+public void setModelo(String modelo) {
+    this.modelo = modelo;
+}
+public void setPreco(double preco) {
+    this.preco = preco;
+}
+public void setVelocidade(int velocidade) {
+    this.velocidade = velocidade;
+}
 
 @Override
 public void acelerar(int velocidade) {
