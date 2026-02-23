@@ -27,27 +27,31 @@ public class Concessionaria {
         int opcao;
 
         do {
-            exibirMenu();
-            opcao = lerInteiro(scanner, "Escolha uma opcao: ");
+            try {
+                exibirMenu();
+                opcao = lerInteiro(scanner, "Escolha uma opcao: ");
 
-            switch (opcao) {
-                case 1:
-                    cadastrarCliente(scanner);
-                    break;
-                case 2:
-                    listarVeiculosDisponiveis();
-                    break;
-                case 3:
-                    realizarVenda(scanner);
-                    break;
-                case 4:
-                    exibirRelatorio();
-                    break;
-                case 0:
-                    System.out.println("Encerrando sistema da concessionaria...");
-                    break;
-                default:
-                    System.out.println("Opcao invalida.");
+                switch (opcao) {
+                    case 1:
+                        cadastrarCliente(scanner);
+                        break;
+                    case 2:
+                        listarVeiculosDisponiveis();
+                        break;
+                    case 3:
+                        realizarVenda(scanner);
+                        break;
+                    case 4:
+                        exibirRelatorio();
+                        break;
+                    case 0:
+                        System.out.println("Encerrando sistema da concessionaria...");
+                        break;
+                    default:
+                        System.out.println("Opcao invalida.");
+                }
+            } catch (Exception e) {
+                System.out.println("Erro no menu: " + e.getMessage());
             }
         } while (opcao != 0);
     }
@@ -62,20 +66,24 @@ public class Concessionaria {
     }
 
     public void cadastrarCliente(Scanner scanner) {
-        System.out.println("\n--- Cadastro de Cliente ---");
-        System.out.print("Nome: ");
-        String nome = scanner.nextLine();
-        System.out.print("CPF: ");
-        String cpf = scanner.nextLine();
-        System.out.print("Telefone: ");
-        String telefone = scanner.nextLine();
-        System.out.print("Email: ");
-        String email = scanner.nextLine();
+        try {
+            System.out.println("\n--- Cadastro de Cliente ---");
+            System.out.print("Nome: ");
+            String nome = scanner.nextLine();
+            System.out.print("CPF: ");
+            String cpf = scanner.nextLine();
+            System.out.print("Telefone: ");
+            String telefone = scanner.nextLine();
+            System.out.print("Email: ");
+            String email = scanner.nextLine();
 
-        Pessoa cliente = new Pessoa(nome, cpf, telefone, email);
-        clientes.add(cliente);
+            Pessoa cliente = new Pessoa(nome, cpf, telefone, email);
+            clientes.add(cliente);
 
-        System.out.println("Cliente cadastrado com sucesso.");
+            System.out.println("Cliente cadastrado com sucesso.");
+        } catch (Exception e) {
+            System.out.println("Erro ao cadastrar cliente: " + e.getMessage());
+        }
     }
 
     public void listarVeiculosDisponiveis() {
@@ -99,82 +107,90 @@ public class Concessionaria {
     }
 
     public void realizarVenda(Scanner scanner) {
-        System.out.println("\n--- Realizar Venda ---");
+        try {
+            System.out.println("\n--- Realizar Venda ---");
 
-        if (clientes.isEmpty()) {
-            System.out.println("Nao ha clientes cadastrados. Cadastre um cliente antes da venda.");
-            return;
+            if (clientes.isEmpty()) {
+                System.out.println("Nao ha clientes cadastrados. Cadastre um cliente antes da venda.");
+                return;
+            }
+
+            if (veiculosDisponiveis.isEmpty()) {
+                System.out.println("Nao ha veiculos disponiveis para venda.");
+                return;
+            }
+
+            System.out.print("CPF do cliente: ");
+            String cpf = scanner.nextLine();
+            Pessoa cliente = buscarClientePorCpf(cpf);
+
+            if (cliente == null) {
+                System.out.println("Cliente nao encontrado.");
+                return;
+            }
+
+            listarVeiculosDisponiveis();
+            int indiceVeiculo = lerInteiro(scanner, "Selecione o numero do veiculo: ") - 1;
+
+            if (indiceVeiculo < 0 || indiceVeiculo >= veiculosDisponiveis.size()) {
+                System.out.println("Veiculo invalido.");
+                return;
+            }
+
+            Veiculo veiculo = veiculosDisponiveis.get(indiceVeiculo);
+
+            System.out.print("Forma de pagamento: ");
+            String formaPagamento = scanner.nextLine();
+
+            System.out.print("Nome do vendedor: ");
+            String vendedor = scanner.nextLine();
+
+            Venda venda = new Venda(
+                proximoIdVenda,
+                cliente,
+                veiculo,
+                veiculo.getPreco(),
+                formaPagamento,
+                vendedor
+            );
+
+            venda.concluirVenda();
+            vendas.add(venda);
+            veiculosDisponiveis.remove(indiceVeiculo);
+            proximoIdVenda++;
+
+            System.out.println("Venda realizada com sucesso.");
+            venda.exibirResumoVenda();
+        } catch (Exception e) {
+            System.out.println("Erro ao realizar venda: " + e.getMessage());
         }
-
-        if (veiculosDisponiveis.isEmpty()) {
-            System.out.println("Nao ha veiculos disponiveis para venda.");
-            return;
-        }
-
-        System.out.print("CPF do cliente: ");
-        String cpf = scanner.nextLine();
-        Pessoa cliente = buscarClientePorCpf(cpf);
-
-        if (cliente == null) {
-            System.out.println("Cliente nao encontrado.");
-            return;
-        }
-
-        listarVeiculosDisponiveis();
-        int indiceVeiculo = lerInteiro(scanner, "Selecione o numero do veiculo: ") - 1;
-
-        if (indiceVeiculo < 0 || indiceVeiculo >= veiculosDisponiveis.size()) {
-            System.out.println("Veiculo invalido.");
-            return;
-        }
-
-        Veiculo veiculo = veiculosDisponiveis.get(indiceVeiculo);
-
-        System.out.print("Forma de pagamento: ");
-        String formaPagamento = scanner.nextLine();
-
-        System.out.print("Nome do vendedor: ");
-        String vendedor = scanner.nextLine();
-
-        Venda venda = new Venda(
-            proximoIdVenda,
-            cliente,
-            veiculo,
-            veiculo.getPreco(),
-            formaPagamento,
-            vendedor
-        );
-
-        venda.concluirVenda();
-        vendas.add(venda);
-        veiculosDisponiveis.remove(indiceVeiculo);
-        proximoIdVenda++;
-
-        System.out.println("Venda realizada com sucesso.");
-        venda.exibirResumoVenda();
     }
 
     public void exibirRelatorio() {
-        System.out.println("\n===== RELATORIO DA CONCESSIONARIA =====");
-        System.out.println("Clientes cadastrados: " + clientes.size());
-        System.out.println("Veiculos disponiveis: " + veiculosDisponiveis.size());
-        System.out.println("Vendas realizadas: " + vendas.size());
+        try {
+            System.out.println("\n===== RELATORIO DA CONCESSIONARIA =====");
+            System.out.println("Clientes cadastrados: " + clientes.size());
+            System.out.println("Veiculos disponiveis: " + veiculosDisponiveis.size());
+            System.out.println("Vendas realizadas: " + vendas.size());
 
-        double totalVendido = 0.0;
-        for (Venda venda : vendas) {
-            totalVendido += venda.getValorVenda();
-        }
-        System.out.println("Total vendido: R$ " + totalVendido);
+            double totalVendido = 0.0;
+            for (Venda venda : vendas) {
+                totalVendido += venda.getValorVenda();
+            }
+            System.out.println("Total vendido: R$ " + totalVendido);
 
-        if (vendas.isEmpty()) {
-            System.out.println("Nenhuma venda registrada.");
-            return;
-        }
+            if (vendas.isEmpty()) {
+                System.out.println("Nenhuma venda registrada.");
+                return;
+            }
 
-        System.out.println("\n--- Detalhes das Vendas ---");
-        for (Venda venda : vendas) {
-            venda.exibirResumoVenda();
-            System.out.println();
+            System.out.println("\n--- Detalhes das Vendas ---");
+            for (Venda venda : vendas) {
+                venda.exibirResumoVenda();
+                System.out.println();
+            }
+        } catch (Exception e) {
+            System.out.println("Erro ao gerar relatorio: " + e.getMessage());
         }
     }
 
