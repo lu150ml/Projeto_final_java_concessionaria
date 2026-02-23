@@ -3,7 +3,7 @@ public class Carro extends Veiculo {
     private String tipoDeCombustivel;
     private int capacidadePortaMala;
 
-    Carro(String marca,String modelo, int ano, String cor,double preco,int velocidade,
+    public Carro(String marca,String modelo, int ano, String cor,double preco,int velocidade,
         int nPortas,String tipoDeCombustivel,int capacidadePortaMala){
         super(marca, modelo, ano, cor, preco, velocidade);
         this.nPortas = nPortas;
