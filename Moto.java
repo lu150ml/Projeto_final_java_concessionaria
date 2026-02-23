@@ -10,14 +10,24 @@ public class Moto extends Veiculo implements InterafaceVeiculo {
             this.partidaEletrica = partidaEletrica;
             this.categoria = categoria;
         }
-        @Override
-        public void ligar() {
-          System.out.println("moto ligada");
-        }
 
-        @Override
-        public void desligar(){
-            System.out.println("moto desligada....");
-        }
+    @Override
+    public void ligar() {
+        super.ligar();
+        System.out.println("Moto pronta para pilotagem.");
+    }
 
+    @Override
+    public void desligar(){
+        super.desligar();
+        System.out.println("Moto desligada.");
+    }
+
+    @Override
+    public String resumo() {
+        return super.resumo()
+            + " | Cilindradas: " + cilindradas
+            + " | Partida eletrica: " + (partidaEletrica ? "Sim" : "Nao")
+            + " | Categoria: " + categoria;
+    }
 }

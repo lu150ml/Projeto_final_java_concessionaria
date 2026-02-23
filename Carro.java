@@ -10,4 +10,12 @@ public class Carro extends Veiculo {
         this.tipoDeCombustivel = tipoDeCombustivel;
         this.capacidadePortaMala = capacidadePortaMala;
     }
+
+    @Override
+    public String resumo() {
+        return super.resumo()
+            + " | Portas: " + nPortas
+            + " | Combustivel: " + tipoDeCombustivel
+            + " | Porta-mala: " + capacidadePortaMala + "L";
+    }
 }

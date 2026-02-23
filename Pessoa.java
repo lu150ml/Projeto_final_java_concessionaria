@@ -3,12 +3,18 @@ public class Pessoa {
     private String cpf;
     private String telefone;
     private String email;
+    private String biotipo;
 
     public Pessoa(String nome, String cpf, String telefone, String email) {
+        this(nome, cpf, telefone, email, "medio");
+    }
+
+    public Pessoa(String nome, String cpf, String telefone, String email, String biotipo) {
         this.nome = nome;
         this.cpf = cpf;
         this.telefone = telefone;
         this.email = email;
+        this.biotipo = biotipo;
     }
 
     public String getNome() {
@@ -43,8 +49,20 @@ public class Pessoa {
         this.email = email;
     }
 
+    public String getBiotipo() {
+        return biotipo;
+    }
+
+    public void setBiotipo(String biotipo) {
+        this.biotipo = biotipo;
+    }
+
     @Override
     public String toString() {
-        return "Cliente: " + nome + " | CPF: " + cpf + " | Telefone: " + telefone + " | Email: " + email;
+        return "Cliente: " + nome
+            + " | CPF: " + cpf
+            + " | Telefone: " + telefone
+            + " | Email: " + email
+            + " | Biotipo: " + biotipo;
     }
 }

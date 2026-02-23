@@ -4,15 +4,17 @@ private String modelo;
 private int ano;
 private String cor;
 private double preco;
+private double custoAquisicao;
 private int velocidade;
 private boolean ligado;
 
-Veiculo(String marca,String modelo, int ano, String cor,double preco,int velocidade){
+public Veiculo(String marca,String modelo, int ano, String cor,double preco,int velocidade){
     this.marca = marca;
     this.modelo = modelo;
     this.ano = ano;
     this.cor = cor;
     this.preco = preco;
+    this.custoAquisicao = preco * 0.82;
     this.velocidade = velocidade;
     this.ligado = false;
 }
@@ -31,8 +33,14 @@ public String getModelo() {
 public double getPreco() {
     return preco;
 }
+public double getCustoAquisicao() {
+    return custoAquisicao;
+}
 public int getVelocidade() {
     return velocidade;
+}
+public boolean isLigado() {
+    return ligado;
 }
 
 public void setAno(int ano) {
@@ -53,6 +61,9 @@ public void setModelo(String modelo) {
 public void setPreco(double preco) {
     this.preco = preco;
 }
+public void setCustoAquisicao(double custoAquisicao) {
+    this.custoAquisicao = custoAquisicao;
+}
 public void setVelocidade(int velocidade) {
     this.velocidade = velocidade;
 }
@@ -67,7 +78,9 @@ public void acelerar(int velocidade) {
 
 @Override
 public void desligar() {
-   System.out.println("Carro desligado ...");
+   ligado = false;
+   velocidade = 0;
+   System.out.println("Veiculo desligado.");
 }
 
 @Override
@@ -83,7 +96,8 @@ public void exibirInfo() {
 
 @Override
 public void ligar() {
-   System.out.println("carro ligado");
+   ligado = true;
+   System.out.println("Veiculo ligado.");
 }
 
 @Override
@@ -95,5 +109,12 @@ public void frear(int velocidade) {
     if (this.velocidade < 0) {
         this.velocidade = 0;
     }
+}
+
+public String resumo() {
+    return getClass().getSimpleName() + " | " + marca + " " + modelo
+        + " | Ano: " + ano
+        + " | Cor: " + cor
+        + " | Preco: R$ " + String.format("%.2f", preco);
 }
 }
